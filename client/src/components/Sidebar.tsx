@@ -1,5 +1,4 @@
-import { CalendarDays, LayoutDashboard, User, Wand2 } from 'lucide-react'
-import React from 'react'
+import { CalendarDays, LayoutDashboard, LogOut, User, Wand2 } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router-dom'
 
 const Sidebar = ({isOpen, setIsOpen} : {isOpen: boolean, setIsOpen: (val: boolean) => void}) => {
@@ -62,7 +61,7 @@ const Sidebar = ({isOpen, setIsOpen} : {isOpen: boolean, setIsOpen: (val: boolea
 
       {/* User Footer */}
       <div className='p-4 border-t border-slate-500'>
-        <div className='flex items-center gap-3 p-2 hover:bg-slate-50 transition-colors'>
+        <div className='flex items-center gap-3 p-2 hover:bg-green-50 transition-colors'>
           <div className='size-8 rounded-full bg-linear-to-br from-red-400 to-pink-400 flex items-center justify-center text-white text-sm font-medium shrink-0'>
             {user?.name.charAt(0).toUpperCase() || 'User'}
           </div>
@@ -73,6 +72,11 @@ const Sidebar = ({isOpen, setIsOpen} : {isOpen: boolean, setIsOpen: (val: boolea
           </div>
 
         </div>
+
+        <button onClick={logout} className='mt-1 flex items-center gap-2 px-3 py-2 w-full rounded text-sm text-slate-500 duration-150 transition-all hover:bg-red-50'>
+          <LogOut className='size-4' />
+           Sign Out
+        </button>
 
       </div>
 
