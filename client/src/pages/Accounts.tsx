@@ -1,12 +1,39 @@
-import React, { useState } from 'react'
-import { PLATFORMS } from '../assets/assets'
+import React, { useEffect, useState } from 'react'
+import { dummyAccountsData, PLATFORMS } from '../assets/assets'
 import { Plus } from 'lucide-react'
+import AccountLists from '../components/AccountLists'
+import SocialsPickerModal from '../components/SocialsPickerModal'
 
 const Accounts = () => {
 
   const [accounts, setAccounts] = useState<any[]>([])
   const [connecting, setConnecting] = useState<string | null>(null)
   const [showSocialPicker, setShowSocialPicker] = useState(false)
+
+  const fetchAccounts = async (isSync = false, platform?: string | null, successMsg?: string) => {
+    setAccounts(dummyAccountsData);
+    console.log(isSync, platform, successMsg)
+  }
+
+  useEffect(() => {
+    fetchAccounts()
+  },[])
+
+  const handleConnect = async (platformId: string) => {
+    setConnecting(platformId)
+    setTimeout(() => {
+      setConnecting(null)
+      setAccounts((prev) => [...prev, dummyAccountsData[0]])
+      setShowSocialPicker(false)
+    }, 1000)
+  }
+
+  const handleDisconnect = async (accountId: string) => {
+    setAccounts(accounts.filter((a) => a.id !== accountId))
+  }
+
+  const connectedIds = accounts.map((a) => a.platform)
+
   return (
     <div className='space-y-8 max-w-4xl'>
       {/* Header */}
@@ -22,9 +49,11 @@ const Accounts = () => {
 
 
       {/* Social Media Picker Modal */}
+      {showSocialPicker && <SocialsPickerModal connectedIds={connectedIds} connecting={connecting} onClose={() => setShowSocialPicker(false)} onConnect={handleConnect}/>}
 
 
       {/* Accounts Connnected Lists */}
+      <AccountLists accounts={accounts} onDisconnect={handleDisconnect}/>
 
 
     </div>

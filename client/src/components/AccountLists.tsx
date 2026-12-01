@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { AlertCircle, CheckCircle, Plus, Unplug } from "lucide-react";
 import { PLATFORMS } from "../assets/assets";
 
 interface AccountListProps {
@@ -41,8 +41,29 @@ const AccountLists = ({accounts, onDisconnect}: AccountListProps) => {
 
                     <div>
                         <div className="text-slate-900 truncate">{account.handle}</div>
-                        <div></div>
+                        <div className="text-sm text-slate-500 mt-0.5">{meta.name}</div>
                     </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                        {account.status === 'connected' ? (
+                            <>
+                            <CheckCircle className="size-4 text-emerald-500"/>
+                            <span className="text-sm text-green-700">Connected</span>
+                            </>
+                        ) : (
+                            <>
+                            <AlertCircle className="size-4 text-amber-600"/>
+                            <span className="text-sm text-amber-600">Disconnected</span>
+                            </>
+                        )}
+                    </div>
+
+                    <button 
+                    onClick={() => handleDisconnect(account._id)}
+                    title="Disconnect Account"
+                    className="m-2 p-1.5 rounded-lg text-slate-300 group-hover:text-red-500 transition-all">
+                        <Unplug className="size-4"/>
+                    </button>
 
                 </div>
             )

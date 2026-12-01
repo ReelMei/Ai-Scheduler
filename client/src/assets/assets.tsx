@@ -22,7 +22,7 @@ export interface Platform {
 }
 
 export const PLATFORMS: Platform[] = [
-    { id: "twitter", name: "Twitter / X", icon: SiX, description: "Post tweets, threads, and media" },
+    { id: "twitter", name: "X", icon: SiX, description: "Post tweets, threads, and media" },
     { id: "linkedin", name: "LinkedIn", icon: LinkedInIcon, description: "Publish to your profile & company pages" },
     { id: "facebook", name: "Facebook", icon: SiFacebook, description: "Manage your pages and profile" },
     { id: "instagram", name: "Instagram", icon: SiInstagram, description: "Share photos, reels and stories" },
@@ -144,7 +144,7 @@ export const dummyAccountsData = [
         _id: "6a04390528a41877988d1a05",
         zernioAccountId: "6a0439025e333c05295abae1",
         createdAt: "2026-05-13T08:40:37.420Z",
-        handle: "greatstack",
+        handle: "enzo_reel",
         platform: "instagram",
         status: "connected",
         updatedAt: "2026-05-19T11:15:04.751Z",
@@ -154,12 +154,13 @@ export const dummyAccountsData = [
         _id: "6a0c463828a4187798c152e6",
         zernioAccountId: "6a0c17805e333c05299b2019",
         createdAt: "2026-05-19T11:15:04.799Z",
-        handle: "Greatstack",
+        handle: "BigEnzo",
         platform: "linkedin",
         status: "connected",
         updatedAt: "2026-05-19T11:15:04.799Z",
         user: "69fd96aea59dd584d3587a1d",
     },
+    
 ];
 
 export const dummyActivityData = [
